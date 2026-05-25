@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL:"https://blog-backend-e0fb.onrender.com/api",
+  baseURL:"https://blog-backend-1-qw2p.onrender.com/api",
   withCredentials: true,
 });
 
