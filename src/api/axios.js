@@ -1,17 +1,33 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://blog-backend-e0fb.onrender.com/api",
+  baseURL:"https://blog-backend-e0fb.onrender.com/api",
+  withCredentials: true,
 });
 
-API.interceptors.request.use((req) => {
-  const token = localStorage.getItem("token");
+API.interceptors.request.use(
+  (req) => {
+    const token = localStorage.getItem("token");
 
-  if (token) {
-    req.headers.Authorization = `Bearer ${token}`;
+    if (token) {
+      req.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return req;
+  },
+  (error) => Promise.reject(error)
+);
+
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("token");
+      window.location.href = "/login";
+    }
+
+    return Promise.reject(error);
   }
-
-  return req;
-});
+);
 
 export default API;
